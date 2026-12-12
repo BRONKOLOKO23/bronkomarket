@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: bronkomarket
+    env: node
+    plan: free
+    region: ohio
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: OWNER_SECRET
+        sync: false
+      - key: TRANSFER_EMAIL
+        sync: false
+      - key: CARD_PAYMENT_LINK
+        sync: false
