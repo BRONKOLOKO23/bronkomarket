@@ -23,15 +23,17 @@ app.get('/app.js', (req, res) => res.sendFile(rootOrPublicFile('app.js')));
 app.get('/style.css', (req, res) => res.sendFile(rootOrPublicFile('style.css')));
 
 const DATA_FILE = path.join(__dirname, 'data', 'data.json');
-const RATES = { USD: 1, EUR: 0.92, CAD: 1.36, GBP: 0.79, CHF: 0.88, AUD: 1.52, JPY: 149, BRL: 5.4, MXN: 17.2, SEK: 10.4, NZD: 1.65, AED: 3.67, INR: 83.5, PLN: 4.0, TRY: 32.5 };
+const RATES = { EUR: 1, USD: 1.08, CAD: 1.47, GBP: 0.85, CHF: 0.94, AUD: 1.65, NZD: 1.78, JPY: 163, CNY: 7.8, INR: 90, KRW: 1450, BRL: 6.2, MXN: 19.5, AED: 3.97, PLN: 4.3, SEK: 11.2, TRY: 37, ZAR: 19.5, SGD: 1.45, HKD: 8.45 };
 const CURRENCIES = Object.keys(RATES);
-const TICKET_CATEGORIES = ['payment', 'delivery', 'product', 'account', 'refund', 'crypto', 'technical', 'other'];
+const TICKET_CATEGORIES = ['crypto', 'card', 'bank', 'delivery', 'product', 'refund', 'account', 'other'];
+// Legacy category aliases from the earlier build, mapped to the 8 Muse categories.
+const TICKET_CATEGORY_ALIASES = { payment: 'card', technical: 'other' };
 const TICKET_PRIORITIES = ['low', 'normal', 'high', 'urgent'];
 
 function defaultData() {
   return {
     settings: {
-      shopName: 'BronkoMarket', baseCurrency: 'USD',
+      shopName: 'BronkoMarket', baseCurrency: 'EUR',
       transferEmail: process.env.TRANSFER_EMAIL || '',
       cardPaymentLink: process.env.CARD_PAYMENT_LINK || '',
       cryptoWallets: { BTC: '', ETH: '', LTC: '', USDT: '' },
@@ -153,7 +155,7 @@ app.post('/api/checkout', (req, res) => {
     if (!['card', 'crypto', 'bank', 'transfer'].includes(paymentMethod)) return res.status(400).json({ error: 'Invalid payment method' });
     if (!db.settings.paymentMethods[paymentMethod]) return res.status(400).json({ error: 'Payment method disabled' });
     const { lines, subtotal, discount, total } = calcTotal(items, coupon);
-    const code = uid('BM-');
+    const code = uid('BRK-');
     const order = { code, lines, subtotal, discount, total, currency: db.settings.baseCurrency, paymentMethod, email: String(email || '').slice(0, 120), name: String(name || '').slice(0, 120), status: 'pending_payment', cryptoCurrency: cryptoCurrency || 'BTC', confirmations: 0, confirmationsRequired: db.settings.cryptoConfirmationsRequired, createdAt: new Date().toISOString(), expiresAt: new Date(Date.now() + db.settings.orderExpirationHours * 3600e3).toISOString(), delivery: null, risk: riskScore({ email }, null) };
     db.orders.unshift(order);
     if (email) { const c = db.clients.find(x => x.email === email); if (c) { c.orders = (c.orders || 0) + 1; c.lastOrderAt = order.createdAt; } else db.clients.unshift({ email, name: order.name, orders: 1, totalSpent: total, firstOrderAt: order.createdAt, lastOrderAt: order.createdAt }); }
@@ -248,10 +250,11 @@ app.post('/api/chat', (req, res) => {
 // ---- Support tickets ----
 app.post('/api/tickets', (req, res) => {
   const { name, email, category, priority, subject, message, orderCode } = req.body || {};
-  if (!TICKET_CATEGORIES.includes(category)) return res.status(400).json({ error: 'Invalid category', categories: TICKET_CATEGORIES });
+  const cat = TICKET_CATEGORY_ALIASES[category] || category;
+  if (!TICKET_CATEGORIES.includes(cat)) return res.status(400).json({ error: 'Invalid category', categories: TICKET_CATEGORIES });
   if (priority && !TICKET_PRIORITIES.includes(priority)) return res.status(400).json({ error: 'Invalid priority', priorities: TICKET_PRIORITIES });
   if (!message || String(message).length < 3) return res.status(400).json({ error: 'Message required' });
-  const t = { id: uid('TK-'), name: String(name || '').slice(0, 100), email: String(email || '').slice(0, 120), category, priority: priority || 'normal', subject: String(subject || '').slice(0, 150), message: String(message).slice(0, 2000), orderCode: String(orderCode || ''), status: 'open', replies: [], createdAt: new Date().toISOString() };
+  const t = { id: uid('TK-'), name: String(name || '').slice(0, 100), email: String(email || '').slice(0, 120), category: cat, priority: priority || 'normal', subject: String(subject || '').slice(0, 150), message: String(message).slice(0, 2000), orderCode: String(orderCode || ''), status: 'open', replies: [], createdAt: new Date().toISOString() };
   db.tickets.unshift(t); logActivity('ticket_created', t.id + ' ' + category); save();
   res.json({ ok: true, ticket: t });
 });

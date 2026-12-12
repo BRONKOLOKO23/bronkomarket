@@ -1,65 +1,116 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BronkoMarket — Digital Market</title><link rel="stylesheet" href="/style.css"></head><body>
+<div class="ticker" aria-hidden="true"><div class="ticker-track"><span>Pay by card · crypto · bank transfer 💸&nbsp;&nbsp;•&nbsp;&nbsp;Prices in 20 currencies 💸&nbsp;&nbsp;•&nbsp;&nbsp;8 languages 💸&nbsp;&nbsp;•&nbsp;&nbsp;Order tracking by code 💸&nbsp;&nbsp;•&nbsp;&nbsp;100% digital, no shipping wait 💸&nbsp;&nbsp;•&nbsp;&nbsp;</span><span>Pay by card · crypto · bank transfer 💸&nbsp;&nbsp;•&nbsp;&nbsp;Prices in 20 currencies 💸&nbsp;&nbsp;•&nbsp;&nbsp;8 languages 💸&nbsp;&nbsp;•&nbsp;&nbsp;Order tracking by code 💸&nbsp;&nbsp;•&nbsp;&nbsp;100% digital, no shipping wait 💸&nbsp;&nbsp;•&nbsp;&nbsp;</span></div></div>
 <header><div class="nav">
-<a class="logo" href="/"><span class="logo-mark">B</span><span>BronkoMarket<small>MARKET&nbsp;DIGITAL</small></span></a>
+<a class="logo" href="/"><span class="logo-mark">B</span><span class="logo-word">BRONKO<span class="logo-slash">/</span>MARKET</span></a>
 <span id="flagPreview"></span>
 <select id="langSel" aria-label="Language"><option value="fr">Français</option><option value="en">English</option><option value="es">Español</option><option value="pt">Português</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="ar">العربية</option></select>
 <select id="curSel" aria-label="Currency"></select>
-<button class="ghost" onclick="toggleView('cart')">🛒 <span data-i18n="cart">Panier</span> (<span id="cartCount">0</span>)</button>
-<button class="ghost" onclick="toggleView('track')" data-i18n="track">Suivre ma commande</button>
 <button class="ghost" onclick="toggleView('support')" data-i18n="support">Support</button>
+<button class="ghost" onclick="toggleView('track')" data-i18n="track">Suivre ma commande</button>
+<button class="ghost cart-btn" onclick="toggleView('cart')">🛒 <span data-i18n="cart">Panier</span> (<span id="cartCount">0</span>)</button>
 </div></header>
 
 <section class="hero">
-  <div class="falling" aria-hidden="true"><i>💵</i><i>🪙</i><i>💸</i><i>💰</i><i>🪙</i><i>💵</i><i>💸</i><i>🪙</i></div>
+  <div class="falling" id="moneyRain" aria-hidden="true"><i>💵</i><i>🪙</i><i>💸</i><i>💰</i><i>🪙</i><i>💵</i><i>💸</i><i>🪙</i></div>
   <div class="hero-inner">
     <div>
-      <span class="hero-badge">💸 BRONKOMARKET • SELL AUTH STYLE • 100% SÉCURISÉ</span>
-      <h1><span class="logo-mark big">B</span><br>BronkoMarket <span class="gold-word">💸</span></h1>
-      <p data-i18n="hero">La boutique digitale style SellAuth. Produits digitaux, paiement crypto, carte et virement — livraison rapide et sécurisée.</p>
+      <span class="kicker" data-i18n="kicker">Digital market · Delivered once payment is verified</span>
+      <h1><span class="shine">BRONKO</span><br>MARKET<span class="dot-teal">.</span></h1>
+      <p class="hero-sub" data-i18n="hero">Digital products, delivered as soon as your payment is verified.</p>
       <div class="hero-cta">
-        <button class="gold" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">🛍️ <span data-i18n="shopNow">Voir la boutique</span></button>
-        <button class="ghost" onclick="toggleView('support')">💬 Support 24/7</button>
+        <button class="gold" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">🛍️ <span data-i18n="shopNow">Browse products</span></button>
+        <button class="ghost" onclick="toggleView('track')" data-i18n="trackOrderBtn">Track my order</button>
       </div>
-      <div class="hero-stats"><span>₿ Crypto 0/6 → 6/6</span><span>💳 Carte débit / crédit</span><span>🏦 Virement bancaire</span><span>⭐ +15 devises</span></div>
+      <div class="hero-stats" id="heroStats">
+        <div class="hstat"><b id="statProducts">0</b><span data-i18n="statProducts">products</span></div>
+        <div class="hstat"><b id="statSold">0</b><span data-i18n="statSold">sold</span></div>
+        <div class="hstat"><b id="statCurr">20</b><span data-i18n="statCurr">currencies</span></div>
+        <div class="hstat"><b id="statLang">8</b><span data-i18n="statLang">languages</span></div>
+      </div>
+      <div class="pay-pills">
+        <span>💳 <span data-i18n="pillCard">Debit / credit card</span></span>
+        <span>₿ Crypto</span>
+        <span>🏦 <span data-i18n="pillBank">Bank transfer</span></span>
+        <span>📧 <span data-i18n="pillEmail">Email transfer</span></span>
+        <span>🌍 USD · EUR · CAD · GBP +</span>
+      </div>
     </div>
     <div class="money-scene" aria-hidden="true">
-      <div class="bronko-card"><div class="chip"></div><b>B</b><small>BRONKOMARKET •••• 2026</small></div>
-      <div class="cash-stack"></div>
-      <div class="cash-stack two"></div>
-      <div class="gold-coins">🪙💰</div>
-      <div class="coin-row"><span>🪙</span><span>🪙</span><span>🪙</span></div>
-      <div class="bronko-phone">📱</div>
-      <span class="flying-bill b1">💵</span><span class="flying-bill b2">💸</span>
+      <div class="money-hero-visual">
+        <div class="bill b-a">€</div><div class="bill b-b">$</div><div class="bill b-c">€</div>
+        <div class="diamond d1">◆</div><div class="diamond d2">◆</div>
+        <div class="coin c1">$</div><div class="coin c2">$</div><div class="coin c3">$</div>
+        <div class="bronko-card"><div class="chip"></div><b>B</b><small>BRONKOMARKET •••• 2026</small></div>
+        <div class="cash-stack"></div>
+        <div class="cash-stack two"></div>
+        <div class="gold-coins">🪙💰</div>
+        <div class="coin-row"><span>🪙</span><span>🪙</span><span>🪙</span></div>
+        <div class="bronko-phone">📱</div>
+        <span class="flying-bill b1">💵</span><span class="flying-bill b2">💸</span>
+        <span class="logo-mark hero-b">B</span>
+      </div>
     </div>
   </div>
 </section>
-<div class="ticker" aria-hidden="true"><span>💸 BRONKOMARKET &nbsp;•&nbsp; PAIEMENT CRYPTO 6/6 &nbsp;•&nbsp; CARTE DÉBIT / CRÉDIT &nbsp;•&nbsp; VIREMENT BANCAIRE &nbsp;•&nbsp; LIVRAISON SÉCURISÉE &nbsp;•&nbsp; USD • EUR • CAD &nbsp;•&nbsp; SUPPORT 24/7 &nbsp;•&nbsp; 💸 BRONKOMARKET &nbsp;•&nbsp; PAIEMENT CRYPTO 6/6 &nbsp;•&nbsp; CARTE DÉBIT / CRÉDIT &nbsp;•&nbsp; VIREMENT BANCAIRE &nbsp;•&nbsp; LIVRAISON SÉCURISÉE &nbsp;•&nbsp; USD • EUR • CAD &nbsp;•&nbsp; SUPPORT 24/7 &nbsp;•&nbsp;</span></div>
 
 <main>
 <div id="maintBanner" class="card hidden">⚠️ <span data-i18n="maintenance">Boutique en maintenance pour le moment.</span></div>
 
-<div class="brand-strip">
-  <div><b>🔐 100% sécurisé</b><br><span style="color:var(--muted)">Paiements vérifiés, livraison après confirmation.</span></div>
-  <div><b>₿ Crypto 0/6 → 6/6</b><br><span style="color:var(--muted)">Livraison automatique à 6/6 confirmations.</span></div>
-  <div><b>⚡ Livraison rapide</b><br><span style="color:var(--muted)">Reçu + livraison en .txt, suivi en 3 étapes.</span></div>
-  <div><b>🤖 Bronko AI</b><br><span style="color:var(--muted)">Réponses boutique + escalade vers un humain.</span></div>
-</div>
+<section class="brand-strip card">
+  <div class="brand-left"><b class="brand-name">BRONKO/MARKET <span class="arrow">↗</span></b>
+  <p data-i18n="brandText">A simple, serious B, legit-company style: the digital market where money moves for you.</p></div>
+  <div class="brand-actions">
+    <button class="gold" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">🛍️ <span data-i18n="shopNow">Browse products</span></button>
+    <button class="ghost" onclick="document.getElementById('siteFooter').scrollIntoView({behavior:'smooth'})"><span class="logo-mark mini">B</span> Logo</button>
+  </div>
+</section>
 
-<section id="shop" class="card"><h2>🛍️ <span data-i18n="products">Produits</span></h2>
+<section class="trust-grid">
+  <div class="trust-card"><b>🔐 <span data-i18n="trust1t">Protected payment</span></b><p data-i18n="trust1">Debit/credit card, crypto or bank transfer — your call.</p></div>
+  <div class="trust-card"><b>🔓 <span data-i18n="trust2t">Unlocked delivery</span></b><p data-i18n="trust2">Once payment is verified, your content opens with your code.</p></div>
+  <div class="trust-card"><b>🔎 <span data-i18n="trust3t">Tracking by code</span></b><p data-i18n="trust3">One unique BRK-XXXXXX code to find your order anywhere.</p></div>
+  <div class="trust-card"><b>🌍 <span data-i18n="trust4t">Worldwide</span></b><p data-i18n="trust4">Prices shown in your currency and language, wherever you are.</p></div>
+</section>
+
+<section class="card how"><h2 data-i18n="howTitle">How it works ⚡</h2>
+<div class="how-grid">
+  <div class="how-step"><span class="how-num">01</span><b data-i18n="how1t">Pick your product</b><p data-i18n="how1">Browse the catalog and add digital products to your cart.</p></div>
+  <div class="how-step"><span class="how-num">02</span><b data-i18n="how2t">Pay your way</b><p data-i18n="how2">Card, crypto or bank transfer. You get your order code instantly.</p></div>
+  <div class="how-step"><span class="how-num">03</span><b data-i18n="how3t">Get your delivery</b><p data-i18n="how3">After payment verification, your content unlocks via “My order”.</p></div>
+</div></section>
+
+<section id="shop" class="card"><h2><span data-i18n="catalogTitle">The catalog.</span></h2>
 <div class="toolbar">
-<input id="search" placeholder="🔎 Rechercher…" oninput="renderProducts()">
+<input id="search" placeholder="🔎 Search a product…" oninput="renderProducts()">
+<select id="sortSel" onchange="renderProducts()"><option value="newest">Newest</option><option value="best">Best sellers</option><option value="priceAsc">Price: low to high</option><option value="priceDesc">Price: high to low</option><option value="discount">Biggest discount</option><option value="name">Name A → Z</option></select>
 <input id="maxPrice" type="number" placeholder="Prix max" style="width:120px" oninput="renderProducts()">
-<select id="sortSel" onchange="renderProducts()"><option value="name">Nom</option><option value="priceAsc">Prix ↑</option><option value="priceDesc">Prix ↓</option><option value="discount">Promo</option></select>
+<select id="catSel" onchange="renderProducts()" style="width:auto"><option value="">All 0</option></select>
 <button class="ghost" onclick="toggleLayout()">🔳 / 📋</button>
-<button class="ghost" onclick="showBest()">⭐ Best-sellers</button>
+<button class="ghost" onclick="showBest()">⭐ <span data-i18n="bestSellers">Best-sellers</span></button>
+</div>
+<div class="filter-row">
+<label><input type="checkbox" id="inStockOnly" onchange="renderProducts()"> <span data-i18n="inStockOnly">In stock only</span></label>
+<label><input type="checkbox" id="favOnly" onchange="renderProducts()"> <span data-i18n="favorites">Favorites</span></label>
+<span id="prodCount" class="prod-count">0 product(s)</span>
 </div>
 <div id="recent" style="margin-top:10px"></div>
 <div id="products" class="grid"></div></section>
 
-<section class="card"><h2>💱 <span data-i18n="converter">Convertisseur de devises</span></h2>
-<div class="toolbar"><input id="convAmount" type="number" value="100" style="width:120px"><select id="convFrom"></select> → <select id="convTo"></select><button onclick="convert()">Convertir</button><b id="convResult"></b></div>
-<p style="color:#5b7a78">Conversion indicative. Le total officiel est en devise de base de la boutique.</p></section>
+<section class="card pay-section"><h2 data-i18n="payTitle">Pay like a boss.</h2>
+<div class="pay-grid">
+  <div class="pay-card"><b>💳 <span data-i18n="payCardT">Debit / credit card</span></b><p data-i18n="payCard">Secure payment link, fast confirmation.</p></div>
+  <div class="pay-card"><b>₿ Crypto</b><p data-i18n="payCrypto">BTC, ETH, USDT… send to the shop's wallet address. ⛓ 0/6 → 6/6</p></div>
+  <div class="pay-card"><b>🏦 <span data-i18n="payBankT">Bank transfer</span></b><p data-i18n="payBank">The bank's 3 codes + your order code as reference.</p></div>
+  <div class="pay-card"><b>📧 <span data-i18n="payEmailT">Email transfer</span></b><p data-i18n="payEmail">Send the transfer to the shop email (shown after ordering).</p></div>
+</div>
+<div id="curPills" class="cur-pills"></div></section>
+
+<section class="card"><h2>💱 <span data-i18n="converter">Currency converter.</span></h2>
+<p style="color:var(--muted)" data-i18n="convSub">Check any amount in your currency, in a blink.</p>
+<div class="toolbar"><input id="convAmount" type="number" value="100" style="width:120px"><select id="convFrom"></select> <button class="ghost" onclick="swapConv()" title="Swap">⇄</button> <select id="convTo"></select><button onclick="convert()">Convertir</button><b id="convResult"></b></div>
+<div id="convShortcuts" class="conv-shortcuts"></div>
+<p style="color:#5b7a78" data-i18n="convNote">Indicative conversion — official total in EUR.</p></section>
 
 <section id="cartView" class="card hidden"><h2>🛒 <span data-i18n="cart">Panier</span></h2><div id="cartItems"></div>
 <input id="couponCode" placeholder="Code promo"><button onclick="applyCoupon()">Appliquer</button> <span id="couponMsg"></span>
@@ -70,24 +121,61 @@
 <button class="gold" onclick="checkout()">✅ Commander</button><div id="checkoutResult"></div></section>
 
 <section id="trackView" class="card hidden"><h2>📦 <span data-i18n="track">Suivre ma commande</span></h2>
-<input id="trackCode" placeholder="Code commande, ex. BM-…"><button onclick="trackOrder()">Rechercher</button>
+<input id="trackCode" placeholder="Code commande, ex. BRK-…"><button onclick="trackOrder()">Rechercher</button>
 <div id="trackResult"></div><div id="steps" class="steps hidden"><div class="step" id="s1">1. Paiement reçu</div><div class="step" id="s2">2. Confirmé</div><div class="step" id="s3">3. Livré</div></div>
 <button class="ghost hidden" id="dlReceipt" onclick="downloadReceipt()">⬇️ Télécharger reçu / livraison (.txt)</button></section>
 
-<section id="supportView" class="card hidden"><h2>💬 Support</h2>
-<p>Contact : utilise le chat AI ci-dessous ou ouvre un ticket.</p>
-<h3>🎫 Ouvrir un ticket</h3>
+<section id="supportView" class="card hidden"><h2>💬 <span data-i18n="helpTitle">Need help?</span></h2>
+<p style="color:var(--muted)">🤖 <span data-i18n="helpSub1">AI chat</span> · 🎫 <span data-i18n="helpSub2">Ticket</span> · 🙋 <span data-i18n="helpSub3">Talk to a human agent</span></p>
+<div class="tabs">
+<button id="supTabChatBtn" class="active" onclick="supportTab('chat')">🤖 AI chat</button>
+<button id="supTabTicketBtn" onclick="supportTab('ticket')">🎫 Ticket</button>
+<button id="supTabMineBtn" onclick="supportTab('mine')">🎫 <span data-i18n="myTickets">My tickets</span></button>
+</div>
+<div id="supChatPane">
+  <div class="ai-greeting" id="aiGreeting">Hi! I'm the BronkoMarket AI assistant 🤖 Ask me about products, payments, delivery or your order.</div>
+  <div class="suggestions">
+    <button class="ghost sug" onclick="askSuggestion(this)">How do I receive my product?</button>
+    <button class="ghost sug" onclick="askSuggestion(this)">How does crypto payment work?</button>
+    <button class="ghost sug" onclick="askSuggestion(this)">Track my order</button>
+    <button class="ghost sug" onclick="askSuggestion(this)">Which payments are accepted?</button>
+    <button class="ghost sug" onclick="askSuggestion(this)">I want a refund</button>
+  </div>
+  <p><button class="gold" onclick="askHuman()">🙋 <span data-i18n="humanBtn">Talk to a human agent</span></button></p>
+  <p class="muted" data-i18n="humanNote">A staff member takes over right here. Leave your name + contact so we can find you.</p>
+  <p class="muted"><span data-i18n="chatHint">Or use the floating Bronko AI chat at the bottom right.</span></p>
+</div>
+<div id="supTicketPane" class="hidden">
+<h3>🎫 <span data-i18n="ticketTitle">Open a ticket</span></h3>
+<label data-i18n="ticketCat">What's the problem?</label>
+<select id="tkCat">
+<option value="crypto">₿ Crypto payment</option>
+<option value="card">💳 Card payment</option>
+<option value="bank">🏦 Bank / transfer</option>
+<option value="delivery">📦 Delivery / product not received</option>
+<option value="product">🛍 Product question</option>
+<option value="refund">↩ Refund</option>
+<option value="account">👤 Account / lost code</option>
+<option value="other">❓ Other</option>
+</select>
+<label data-i18n="ticketUrgency">Urgency</label>
+<select id="tkPri"><option value="low">Not urgent</option><option value="normal">Normal</option><option value="high">Urgent</option><option value="urgent">Very urgent 🚨</option></select>
 <input id="tkName" placeholder="Nom"><input id="tkEmail" type="email" placeholder="Email">
-<select id="tkCat"><option value="payment">Paiement</option><option value="delivery">Livraison</option><option value="product">Produit</option><option value="account">Compte</option><option value="refund">Remboursement</option><option value="crypto">Crypto</option><option value="technical">Technique</option><option value="other">Autre</option></select>
-<select id="tkPri"><option value="low">Basse</option><option value="normal">Normale</option><option value="high">Haute</option><option value="urgent">Urgente</option></select>
-<input id="tkSubject" placeholder="Sujet"><textarea id="tkMsg" placeholder="Ton message…"></textarea>
-<input id="tkOrder" placeholder="Code commande (optionnel)"><button onclick="createTicket()">Envoyer le ticket</button><div id="tkResult"></div>
-<h3>🔎 Suivre un ticket</h3><input id="tkId" placeholder="ID ticket TK-…"><button onclick="lookupTicket()">Rechercher</button><div id="tkLookup"></div></section>
+<input id="tkSubject" placeholder="Subject"><textarea id="tkMsg" placeholder="Explain your problem"></textarea>
+<input id="tkOrder" placeholder="Code commande (optionnel)"><button onclick="createTicket()">Create my ticket</button><div id="tkResult"></div>
+</div>
+<div id="supMinePane" class="hidden">
+<h3>🔎 <span data-i18n="myTickets">My tickets</span> / <span data-i18n="findTicket">Find my ticket</span></h3>
+<input id="tkId" placeholder="ID ticket TK-…"><button onclick="lookupTicket()">Rechercher</button><div id="tkLookup"></div>
+</div></section>
 
-<section class="card"><h2>❓ FAQ</h2>
-<details><summary>Comment je paie en crypto ?</summary><p>Choisis crypto, envoie le montant exact au wallet affiché pour ta commande, puis colle ton hash de transaction. Livraison à 6/6 confirmations.</p></details>
-<details><summary>Quand je reçois mon produit ?</summary><p>Crypto : automatiquement à 6/6. Carte / banque / transfert : après confirmation du paiement par la propriétaire.</p></details>
-<details><summary>Et si j'ai un problème ?</summary><p>Ouvre un ticket ou parle au chat AI — il peut escalader vers un humain.</p></details></section>
+<section class="card"><h2>❓ <span data-i18n="faqTitle">Frequently asked questions?</span></h2>
+<details><summary data-i18n="faq1q">How do I receive my product?</summary><p data-i18n="faq1a">After ordering you get a BRK-XXXXXX code. Once your payment is verified, open “My order”, enter your code and contact: your digital content unlocks instantly.</p></details>
+<details><summary data-i18n="faq2q">Which payments are accepted?</summary><p data-i18n="faq2a">Debit and credit card, crypto, and bank transfer. Exact instructions appear right after your order.</p></details>
+<details><summary data-i18n="faq3q">Are prices in my currency exact?</summary><p data-i18n="faq3a">Conversions are indicative. The official total is the one shown in the shop's base currency at payment time.</p></details>
+<details><summary data-i18n="faq4q">I lost my code, what now?</summary><p data-i18n="faq4a">Your code is shown at the end of your order — copy or note it down. Without it, contact the seller with your name and order contact.</p></details>
+<details><summary data-i18n="faq5q">Can I pay in my currency?</summary><p data-i18n="faq5a">You can display every price in 20 currencies (USD, EUR, CAD, GBP…). Payment follows the instructions you receive after ordering, with the official total in the base currency.</p></details>
+<details><summary data-i18n="faq6q">What is the BronkoMarket logo?</summary><p data-i18n="faq6a">A minimal turquoise B, clean and serious like a legit company: the digital market where money moves for you.</p></details></section>
 
 <section id="ownerView" class="card hidden"><h2>🔐 Dashboard Owner</h2><div id="ownerLogin">
 <p>Code secret owner (min 8 caractères, créé à la première ouverture).</p><input id="ownerCode" type="password" placeholder="Code secret"><button onclick="ownerLogin()">Entrer</button><div id="ownerMsg"></div></div>
@@ -100,11 +188,24 @@
 <div id="empDash" class="hidden"><div id="empTickets"></div></div></section>
 </main>
 
+<footer id="siteFooter" class="site-footer">
+<div class="footer-big">BRONKO/MARKET <span class="arrow">↗</span> <span class="logo-mark footer-b">B</span></div>
+<p data-i18n="footerText">The digital market where money moves for you. 💸 A simple, serious B, legit-company style: the digital market where money moves for you.</p>
+<p><a href="#" onclick="document.getElementById('siteFooter').scrollIntoView({behavior:'smooth'});return false;"><span class="logo-mark mini">B</span> <span data-i18n="footerLogo">Logo BronkoMarket</span></a></p>
+<div class="footer-row">
+<span id="footerLang">English</span> · <span id="footerCur">EUR</span>
+<button class="ghost" onclick="toggleView('track')" data-i18n="track">My order</button>
+<button class="ghost" onclick="toggleView('support')">💬 <span data-i18n="support">Support</span></button>
+<button class="ghost" onclick="toggleView('emp')">🎧 <span data-i18n="staffArea">Staff area</span></button>
+</div>
+<p class="muted">© 2026 BronkoMarket · USD · EUR · CAD · GBP · CHF · AUD · JPY +</p>
+<p><button class="linklike" onclick="toggleView('owner')">Accès owner</button></p>
+</footer>
+
 <div class="chatbox" id="chatbox"><div class="chat-head">🤖 Bronko AI — <button style="float:right;padding:2px 8px" onclick="document.getElementById('chatbox').classList.toggle('hidden')">—</button></div>
-<div class="msgs" id="chatMsgs"><div class="msg">Salut ! Pose-moi une question sur la boutique, les paiements ou la crypto (0/6 → 6/6). Tape « human agent » pour un humain.</div></div>
-<div class="row"><input id="chatInput" placeholder="Ta question…"><button onclick="sendChat()">➤</button></div></div>
+<div class="msgs" id="chatMsgs"><div class="msg" data-i18n="aiGreeting">Hi! I'm the BronkoMarket AI assistant 🤖 Ask me about products, payments, delivery or your order.</div></div>
+<div class="row"><input id="chatInput" placeholder="Type your question…"><button onclick="sendChat()">➤</button></div></div>
 <button class="ghost fab-chat" onclick="document.getElementById('chatbox').classList.toggle('hidden')">💬 Chat</button>
 <button class="ghost fab-emp" onclick="toggleView('emp')">👷 Employé</button>
 <div class="dot" title="Owner" onclick="toggleView('owner')"></div>
-<footer><span><span class="logo-mark" style="width:30px;height:30px;font-size:18px;border-radius:8px">B</span> <b style="color:var(--tqdeep)">BronkoMarket</b> © 2026 — <span data-i18n="footer">Boutique digitale. Paiement sécurisé.</span></span><span>💸 Turquoise • Or • Sécurisé</span></footer>
 <script src="/app.js"></script></body></html>
