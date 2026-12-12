@@ -11,6 +11,16 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 app.use(express.json({ limit: '1mb' }));
 app.use(express.static(path.join(__dirname, 'public')));
+// Fallback for repos where the front-end files were uploaded at the root
+// instead of inside public/ (GitHub web upload flattens folders).
+// Serves ONLY the three front-end files from the root — never server.js,
+// package.json, data, or any other file.
+function rootOrPublicFile(name) {
+  const inPublic = path.join(__dirname, 'public', name);
+  return fs.existsSync(inPublic) ? inPublic : path.join(__dirname, name);
+}
+app.get('/app.js', (req, res) => res.sendFile(rootOrPublicFile('app.js')));
+app.get('/style.css', (req, res) => res.sendFile(rootOrPublicFile('style.css')));
 
 const DATA_FILE = path.join(__dirname, 'data', 'data.json');
 const RATES = { USD: 1, EUR: 0.92, CAD: 1.36, GBP: 0.79, CHF: 0.88, AUD: 1.52, JPY: 149, BRL: 5.4, MXN: 17.2, SEK: 10.4, NZD: 1.65, AED: 3.67, INR: 83.5, PLN: 4.0, TRY: 32.5 };
@@ -396,5 +406,5 @@ emp.post('/tickets/:id/reply', (req, res) => {
 });
 app.use('/api/employee', emp);
 
-app.get('*', (req, res) => res.sendFile(path.join(__dirname, 'public', 'index.html')));
+app.get('*', (req, res) => res.sendFile(rootOrPublicFile('index.html')));
 app.listen(PORT, () => console.log('BronkoMarket listening on port ' + PORT));
