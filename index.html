@@ -1,7 +1,7 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BronkoMarket — Digital Market</title><link rel="stylesheet" href="/style.css"></head><body>
 <header><div class="nav">
-<a class="logo" href="/">B<span>ronkoMarket</span></a>
+<a class="logo" href="/"><span class="logo-mark">B</span><span>BronkoMarket<small>MARKET&nbsp;DIGITAL</small></span></a>
 <span id="flagPreview"></span>
 <select id="langSel" aria-label="Language"><option value="fr">Français</option><option value="en">English</option><option value="es">Español</option><option value="pt">Português</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="ar">العربية</option></select>
 <select id="curSel" aria-label="Currency"></select>
@@ -10,14 +10,41 @@
 <button class="ghost" onclick="toggleView('support')" data-i18n="support">Support</button>
 </div></header>
 
-<section class="hero"><div class="coins">💰🪙</div><div class="hero-inner">
-<div><span class="money">💵</span><span class="money">🪙</span><span class="money">💸</span><span class="money">💰</span></div>
-<h1>BronkoMarket 💸</h1><p data-i18n="hero">La boutique digitale style SellAuth. Produits digitaux, paiement crypto, carte et virement — livraison rapide et sécurisée.</p>
-<p><button class="gold" onclick="document.getElementById('shop').scrollIntoView()">🛍️ <span data-i18n="shopNow">Voir la boutique</span></button></p>
-</div></section>
+<section class="hero">
+  <div class="falling" aria-hidden="true"><i>💵</i><i>🪙</i><i>💸</i><i>💰</i><i>🪙</i><i>💵</i><i>💸</i><i>🪙</i></div>
+  <div class="hero-inner">
+    <div>
+      <span class="hero-badge">💸 BRONKOMARKET • SELL AUTH STYLE • 100% SÉCURISÉ</span>
+      <h1><span class="logo-mark big">B</span><br>BronkoMarket <span class="gold-word">💸</span></h1>
+      <p data-i18n="hero">La boutique digitale style SellAuth. Produits digitaux, paiement crypto, carte et virement — livraison rapide et sécurisée.</p>
+      <div class="hero-cta">
+        <button class="gold" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">🛍️ <span data-i18n="shopNow">Voir la boutique</span></button>
+        <button class="ghost" onclick="toggleView('support')">💬 Support 24/7</button>
+      </div>
+      <div class="hero-stats"><span>₿ Crypto 0/6 → 6/6</span><span>💳 Carte débit / crédit</span><span>🏦 Virement bancaire</span><span>⭐ +15 devises</span></div>
+    </div>
+    <div class="money-scene" aria-hidden="true">
+      <div class="bronko-card"><div class="chip"></div><b>B</b><small>BRONKOMARKET •••• 2026</small></div>
+      <div class="cash-stack"></div>
+      <div class="cash-stack two"></div>
+      <div class="gold-coins">🪙💰</div>
+      <div class="coin-row"><span>🪙</span><span>🪙</span><span>🪙</span></div>
+      <div class="bronko-phone">📱</div>
+      <span class="flying-bill b1">💵</span><span class="flying-bill b2">💸</span>
+    </div>
+  </div>
+</section>
+<div class="ticker" aria-hidden="true"><span>💸 BRONKOMARKET &nbsp;•&nbsp; PAIEMENT CRYPTO 6/6 &nbsp;•&nbsp; CARTE DÉBIT / CRÉDIT &nbsp;•&nbsp; VIREMENT BANCAIRE &nbsp;•&nbsp; LIVRAISON SÉCURISÉE &nbsp;•&nbsp; USD • EUR • CAD &nbsp;•&nbsp; SUPPORT 24/7 &nbsp;•&nbsp; 💸 BRONKOMARKET &nbsp;•&nbsp; PAIEMENT CRYPTO 6/6 &nbsp;•&nbsp; CARTE DÉBIT / CRÉDIT &nbsp;•&nbsp; VIREMENT BANCAIRE &nbsp;•&nbsp; LIVRAISON SÉCURISÉE &nbsp;•&nbsp; USD • EUR • CAD &nbsp;•&nbsp; SUPPORT 24/7 &nbsp;•&nbsp;</span></div>
 
 <main>
 <div id="maintBanner" class="card hidden">⚠️ <span data-i18n="maintenance">Boutique en maintenance pour le moment.</span></div>
+
+<div class="brand-strip">
+  <div><b>🔐 100% sécurisé</b><br><span style="color:var(--muted)">Paiements vérifiés, livraison après confirmation.</span></div>
+  <div><b>₿ Crypto 0/6 → 6/6</b><br><span style="color:var(--muted)">Livraison automatique à 6/6 confirmations.</span></div>
+  <div><b>⚡ Livraison rapide</b><br><span style="color:var(--muted)">Reçu + livraison en .txt, suivi en 3 étapes.</span></div>
+  <div><b>🤖 Bronko AI</b><br><span style="color:var(--muted)">Réponses boutique + escalade vers un humain.</span></div>
+</div>
 
 <section id="shop" class="card"><h2>🛍️ <span data-i18n="products">Produits</span></h2>
 <div class="toolbar">
@@ -73,11 +100,11 @@
 <div id="empDash" class="hidden"><div id="empTickets"></div></div></section>
 </main>
 
-<div class="chatbox" id="chatbox"><div style="padding:10px;background:#0e8a7d;color:#fff;font-weight:800">🤖 Bronko AI — <button style="float:right;padding:2px 8px" onclick="document.getElementById('chatbox').classList.toggle('hidden')">—</button></div>
+<div class="chatbox" id="chatbox"><div class="chat-head">🤖 Bronko AI — <button style="float:right;padding:2px 8px" onclick="document.getElementById('chatbox').classList.toggle('hidden')">—</button></div>
 <div class="msgs" id="chatMsgs"><div class="msg">Salut ! Pose-moi une question sur la boutique, les paiements ou la crypto (0/6 → 6/6). Tape « human agent » pour un humain.</div></div>
 <div class="row"><input id="chatInput" placeholder="Ta question…"><button onclick="sendChat()">➤</button></div></div>
-<button class="ghost" style="position:fixed;left:16px;bottom:40px" onclick="document.getElementById('chatbox').classList.toggle('hidden')">💬 Chat</button>
-<button class="ghost" style="position:fixed;left:16px;bottom:14px" onclick="toggleView('emp')">👷 Employé</button>
+<button class="ghost fab-chat" onclick="document.getElementById('chatbox').classList.toggle('hidden')">💬 Chat</button>
+<button class="ghost fab-emp" onclick="toggleView('emp')">👷 Employé</button>
 <div class="dot" title="Owner" onclick="toggleView('owner')"></div>
-<footer>BronkoMarket © 2026 — <span data-i18n="footer">Boutique digitale. Paiement sécurisé.</span></footer>
+<footer><span><span class="logo-mark" style="width:30px;height:30px;font-size:18px;border-radius:8px">B</span> <b style="color:var(--tqdeep)">BronkoMarket</b> © 2026 — <span data-i18n="footer">Boutique digitale. Paiement sécurisé.</span></span><span>💸 Turquoise • Or • Sécurisé</span></footer>
 <script src="/app.js"></script></body></html>

@@ -24,6 +24,15 @@ async function loadStore() {
   if (store.maintenance) document.getElementById('maintBanner').classList.remove('hidden');
   renderProducts(); renderCart();
 }
+const CAT_EMOJI = { account: '👤', game: '🎮', gift: '🎁', software: '💻', music: '🎵', ebook: '📚', default: '🛍️' };
+function catEmoji(p) { const c = (p.category || '').toLowerCase(); for (const k of Object.keys(CAT_EMOJI)) if (k !== 'default' && c.includes(k)) return CAT_EMOJI[k]; return p.image || CAT_EMOJI.default; }
+function getFavs() { try { return new Set(JSON.parse(localStorage.getItem('bm_fav') || '[]')); } catch { return new Set(); } }
+function toggleFav(id) { const f = getFavs(); if (f.has(id)) f.delete(id); else f.add(id); localStorage.setItem('bm_fav', JSON.stringify([...f])); renderProducts(); }
+function starsFor(p) { const n = Math.min(5, Math.max(3, Math.round(3 + Math.min(2, (p.sales || 0) / 5)))); return '★'.repeat(n) + '☆'.repeat(5 - n); }
+function productCard(p, favs) {
+  const fav = favs.has(p.id);
+  return `<div class="product"><div class="product-media"><span class="cat-emoji">${catEmoji(p)}</span><div class="badge-row">${p.isNew ? '<span class="badge new">NOUVEAU</span>' : ''}${p.sales >= 5 ? '<span class="badge top">⭐ TOP</span>' : ''}${p.featured ? '<span class="badge">⭐ Vedette</span>' : ''}</div><button class="fav ${fav ? 'on' : ''}" title="Favori" onclick="toggleFav('${p.id}')">${fav ? '❤️' : '🤍'}</button></div><div class="product-body"><h3>${p.title}</h3><div class="stars">${starsFor(p)} <span style="color:var(--muted);font-size:12px">(${p.sales || 0} ventes)</span></div><p class="desc">${p.description || ''}</p><p class="price">${fmt(p.price)} <small>/ ${p.category || 'digital'}</small></p><p class="stockline">📦 Stock : ${p.stockCount} • 🔥 ${p.sales || 0} ventes</p><div class="product-actions"><button onclick="addToCart('${p.id}')">➕ Ajouter</button> <button class="ghost" onclick="viewProduct('${p.id}')">👁️ Voir</button></div></div></div>`;
+}
 function saveCart() { localStorage.setItem('bm_cart', JSON.stringify(cart)); document.getElementById('cartCount').textContent = cart.reduce((s, i) => s + i.qty, 0); }
 function renderProducts() {
   const q = (document.getElementById('search').value || '').toLowerCase();
@@ -34,13 +43,14 @@ function renderProducts() {
   if (sort === 'priceDesc') list.sort((a, b) => b.price - a.price);
   if (sort === 'name') list.sort((a, b) => a.title.localeCompare(b.title));
   const box = document.getElementById('products'); box.className = 'grid ' + layout;
-  box.innerHTML = list.length ? list.map(p => `<div class="product"><div>${p.isNew ? '<span class="badge new">NOUVEAU</span>' : ''}${p.sales >= 5 ? '<span class="badge">⭐ TOP</span>' : ''}${p.featured ? '<span class="badge">⭐ Vedette</span>' : ''}</div><h3>${p.title}</h3><p>${p.description || ''}</p><p class="price">${fmt(p.price)}</p><p>📦 Stock: ${p.stockCount} • 🔥 ${p.sales} ventes</p><button onclick="addToCart('${p.id}')">➕ Ajouter</button> <button class="ghost" onclick="viewProduct('${p.id}')">👁️ Voir</button></div>`).join('') : '<p>Aucun produit pour le moment — la boutique est vide, ajoute des produits dans le dashboard owner.</p>';
+  const favs = getFavs();
+  box.innerHTML = list.length ? list.map(p => productCard(p, favs)).join('') : '<div class="empty-shop"><span class="big">💰🛍️</span><p><b>Aucun produit pour le moment</b><br>La boutique est vide — ajoute des produits dans le dashboard owner.</p></div>';
   const recent = JSON.parse(localStorage.getItem('bm_recent') || '[]');
   document.getElementById('recent').innerHTML = recent.length ? '👁️ Vus récemment : ' + recent.map(id => (store.products.find(p => p.id === id)?.title || '')).filter(Boolean).join(', ') : '';
 }
 function viewProduct(id) { const r = JSON.parse(localStorage.getItem('bm_recent') || '[]').filter(x => x !== id); r.unshift(id); localStorage.setItem('bm_recent', JSON.stringify(r.slice(0, 5))); renderProducts(); }
 function addToCart(id) { const it = cart.find(i => i.id === id); if (it) it.qty++; else cart.push({ id, qty: 1 }); saveCart(); renderCart(); alert('Ajouté au panier ✅'); }
-function showBest() { const box = document.getElementById('products'); box.innerHTML = (store.bestSellers || []).map(p => `<div class="product"><h3>⭐ ${p.title}</h3><p class="price">${fmt(p.price)}</p><button onclick="addToCart('${p.id}')">➕ Ajouter</button></div>`).join('') || '<p>Pas encore de best-sellers.</p>'; }
+function showBest() { const box = document.getElementById('products'); box.className = 'grid ' + layout; const favs = getFavs(); box.innerHTML = (store.bestSellers || []).map(p => productCard(p, favs)).join('') || '<p>Pas encore de best-sellers.</p>'; }
 function toggleLayout() { layout = layout === 'grid' ? 'list' : 'grid'; renderProducts(); }
 function renderCart() {
   saveCart();

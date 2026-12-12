@@ -1,40 +1,202 @@
-:root{--tq:#2fd4c4;--tq2:#7feee2;--tqdark:#0e8a7d;--gold:#f2b705;--ink:#0f2a2a;--muted:#5b7a78;--bg:#eafaf8;--card:#fff;--line:#d3ecea}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
-a{color:var(--tqdark)}button{cursor:pointer;border:0;border-radius:10px;padding:10px 14px;font-weight:700;background:var(--tq);color:#04211d}
-button.ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}button.gold{background:var(--gold);color:#231a00}
-input,select,textarea{padding:10px;border:1px solid var(--line);border-radius:10px;width:100%;background:#fff;font:inherit}
-header{position:sticky;top:0;background:rgba(255,255,255,.95);border-bottom:1px solid var(--line);z-index:5}
-.nav{max-width:1100px;margin:auto;display:flex;gap:12px;align-items:center;padding:12px 16px;flex-wrap:wrap}
-.logo{font-size:26px;font-weight:900;color:var(--tqdark);text-decoration:none}.logo b{color:var(--gold)}
-.hero{background:linear-gradient(135deg,#9ff0e6,#2fd4c4 55%,#0e8a7d);color:#04211d;padding:48px 16px;overflow:hidden;position:relative}
-.hero-inner{max-width:1100px;margin:auto;position:relative;z-index:2}
-.hero h1{font-size:44px;margin:0 0 8px}.hero p{font-size:18px;max-width:640px}
+/* BronkoMarket — Muse-style design: light turquoise + gold, rich money hero.
+   No horse anywhere. Minimal B logo. No new dependencies. */
+:root{
+  --tq:#19c8b8; --tq2:#7feee2; --tq3:#a8f5ec; --tqdark:#0b7a6e; --tqdeep:#065f56;
+  --gold:#f2b705; --gold2:#ffd84d; --golddeep:#c98a00;
+  --ink:#0f2a2a; --muted:#4d6f6c; --bg:#d8f6f2; --bg2:#eafaf8; --card:#ffffff;
+  --line:#bdebe7; --shadow:0 12px 32px rgba(6,95,86,.14);
+  --header-h:66px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  background:linear-gradient(180deg,#d2f5f0 0%,#eafaf8 420px,#d8f6f2 100%);
+  color:var(--ink);min-height:100vh}
+a{color:var(--tqdark)}
+button{cursor:pointer;border:0;border-radius:12px;padding:11px 16px;font-weight:800;
+  background:linear-gradient(135deg,var(--tq),var(--tqdark));color:#fff;
+  box-shadow:0 6px 16px rgba(11,122,110,.25);transition:transform .15s,box-shadow .15s,filter .15s}
+button:hover{transform:translateY(-1px);filter:brightness(1.05)}
+button:active{transform:translateY(0)}
+button.ghost{background:#fff;border:1.5px solid var(--line);color:var(--ink);box-shadow:none}
+button.gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#231a00;
+  box-shadow:0 8px 20px rgba(242,183,5,.4)}
+input,select,textarea{padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;
+  width:100%;background:#fff;font:inherit;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(25,200,184,.28);border-color:var(--tq)}
+/* ---- Header (fixed overlap bug) ---- */
+header{position:sticky;top:0;height:var(--header-h);background:rgba(255,255,255,.96);
+  backdrop-filter:blur(8px);border-bottom:2px solid var(--tq2);z-index:50;
+  box-shadow:0 4px 18px rgba(6,95,86,.08)}
+.nav{max-width:1120px;margin:auto;display:flex;gap:10px;align-items:center;
+  padding:10px 16px;flex-wrap:wrap;min-height:var(--header-h)}
+.nav select{width:auto;max-width:150px;padding:8px 10px}
+.nav button{padding:9px 12px}
+.logo{font-size:25px;font-weight:900;color:var(--tqdark);text-decoration:none;
+  display:flex;align-items:center;gap:9px;letter-spacing:-.5px}
+.logo-mark{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;
+  border-radius:11px;background:linear-gradient(135deg,#2fd4c4,#0b7a6e);color:#fff;
+  font-size:24px;font-weight:900;line-height:1;box-shadow:0 6px 14px rgba(11,122,110,.3);
+  border:2px solid rgba(255,255,255,.7)}
+.logo-mark.big{width:84px;height:84px;font-size:56px;border-radius:22px;
+  box-shadow:0 14px 32px rgba(11,122,110,.35)}
+.logo small{font-size:11px;font-weight:800;color:var(--golddeep);letter-spacing:2px;display:block;line-height:1}
+/* Rectangular flags — never cropped in a circle */
+.flag{width:34px;height:24px;object-fit:cover;border:1px solid #c8d8d5;border-radius:4px;
+  vertical-align:middle;display:inline-block;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+/* ---- Hero: rich animated money scene ---- */
+.hero{position:relative;overflow:hidden;color:#04211d;
+  background:linear-gradient(120deg,#a8f5ec 0%,#5fe8d8 34%,#19c8b8 62%,#0b7a6e 100%);
+  padding:56px 16px 44px;border-bottom:4px solid var(--gold)}
+.hero::before{content:"";position:absolute;inset:0;
+  background:radial-gradient(600px 220px at 80% 10%,rgba(255,216,77,.55),transparent 60%),
+  radial-gradient(500px 220px at 10% 90%,rgba(255,255,255,.5),transparent 60%)}
+.hero-inner{max-width:1120px;margin:auto;position:relative;z-index:3;
+  display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center}
+.hero h1{font-size:52px;margin:6px 0 10px;line-height:1.02;color:#04332d;letter-spacing:-1px}
+.hero h1 .gold-word{color:#7a5200;background:linear-gradient(90deg,#fff3c4,#ffd84d);
+  padding:2px 10px;border-radius:12px;display:inline-block;transform:rotate(-1.5deg)}
+.hero p{font-size:18px;max-width:620px;color:#073b35;margin:0 0 16px}
+.hero-badge{display:inline-block;background:#fff;color:var(--tqdeep);font-weight:900;
+  font-size:13px;letter-spacing:1px;padding:7px 12px;border-radius:999px;
+  box-shadow:0 6px 16px rgba(0,0,0,.12)}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.hero-stats{display:flex;gap:14px;flex-wrap:wrap;margin-top:18px}
+.hero-stats span{background:rgba(255,255,255,.85);border-radius:999px;padding:7px 12px;
+  font-weight:800;font-size:13px;color:#073b35}
+/* falling bills + coins */
+.falling{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.falling i{position:absolute;top:-70px;font-style:normal;animation:fall linear infinite;
+  filter:drop-shadow(0 4px 6px rgba(0,0,0,.18))}
+.falling i:nth-child(1){left:6%;font-size:30px;animation-duration:7s}
+.falling i:nth-child(2){left:18%;font-size:22px;animation-duration:9s;animation-delay:1s}
+.falling i:nth-child(3){left:32%;font-size:34px;animation-duration:8s;animation-delay:.4s}
+.falling i:nth-child(4){left:48%;font-size:24px;animation-duration:10s;animation-delay:1.6s}
+.falling i:nth-child(5){left:62%;font-size:30px;animation-duration:7.5s;animation-delay:.8s}
+.falling i:nth-child(6){left:76%;font-size:22px;animation-duration:9.5s;animation-delay:2s}
+.falling i:nth-child(7){left:88%;font-size:32px;animation-duration:8.5s;animation-delay:.2s}
+.falling i:nth-child(8){left:42%;font-size:20px;animation-duration:11s;animation-delay:2.4s}
+@keyframes fall{0%{transform:translateY(-70px) rotate(-18deg);opacity:0}
+  12%{opacity:1}88%{opacity:1}100%{transform:translateY(560px) rotate(28deg);opacity:0}}
 .money{font-size:38px;animation:float 3s ease-in-out infinite;display:inline-block}
-.money:nth-child(2){animation-delay:.5s}.money:nth-child(3){animation-delay:1s}
+.money:nth-child(2){animation-delay:.5s}.money:nth-child(3){animation-delay:1s}.money:nth-child(4){animation-delay:1.5s}
 @keyframes float{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-14px) rotate(8deg)}}
-.coins{position:absolute;right:20px;top:20px;font-size:64px;opacity:.9;animation:float 4s ease-in-out infinite}
-main{max-width:1100px;margin:auto;padding:20px 16px 80px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+@keyframes swing{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+@keyframes coinspin{0%{transform:rotateY(0)}100%{transform:rotateY(360deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+/* money scene: cash stacks, coins, card, phone */
+.money-scene{position:relative;min-height:280px}
+.cash-stack{position:absolute;left:6%;bottom:18px;width:150px;height:86px;border-radius:10px;
+  background:repeating-linear-gradient(180deg,#1fae7a 0 12px,#178a61 12px 14px);
+  border:3px solid #fff;box-shadow:0 14px 26px rgba(0,0,0,.22);transform:rotate(-4deg);
+  animation:bob 4s ease-in-out infinite}
+.cash-stack::before{content:"💵";position:absolute;inset:0;display:grid;place-items:center;font-size:44px}
+.cash-stack.two{left:38%;bottom:52px;width:120px;height:64px;transform:rotate(5deg);animation-delay:.8s}
+.cash-stack.two::before{content:"💸";font-size:36px}
+.gold-coins{position:absolute;right:8%;bottom:24px;font-size:76px;animation:float 3.4s ease-in-out infinite;
+  filter:drop-shadow(0 10px 14px rgba(0,0,0,.22))}
+.coin-row{position:absolute;right:4%;top:8px;display:flex;gap:8px}
+.coin-row span{font-size:30px;animation:coinspin 2.6s linear infinite;display:inline-block}
+.coin-row span:nth-child(2){animation-delay:.5s}.coin-row span:nth-child(3){animation-delay:1s}
+.bronko-card{position:absolute;left:34%;top:6px;width:170px;height:104px;border-radius:14px;
+  background:linear-gradient(135deg,#0b7a6e,#19c8b8 60%,#7feee2);color:#fff;
+  padding:12px 14px;box-shadow:0 14px 28px rgba(0,0,0,.25);transform:rotate(-6deg);
+  animation:swing 5s ease-in-out infinite}
+.bronko-card b{font-size:26px;display:block}.bronko-card small{opacity:.9}
+.bronko-card .chip{width:34px;height:24px;border-radius:6px;background:var(--gold);margin-bottom:8px}
+.bronko-phone{position:absolute;right:26%;bottom:96px;width:86px;height:150px;border-radius:18px;
+  background:#0f2a2a;color:#7feee2;border:4px solid #fff;box-shadow:0 14px 26px rgba(0,0,0,.28);
+  display:grid;place-items:center;font-size:38px;transform:rotate(6deg);animation:bob 3.6s ease-in-out infinite}
+.flying-bill{position:absolute;font-size:30px;animation:float 2.8s ease-in-out infinite}
+.flying-bill.b1{left:0;top:30px}.flying-bill.b2{right:0;top:110px;animation-delay:.7s}
+/* ticker */
+.ticker{background:#0b3f39;color:#d8f6f2;overflow:hidden;white-space:nowrap;
+  padding:10px 0;font-weight:800;border-bottom:3px solid var(--gold)}
+.ticker span{display:inline-block;padding-left:100%;animation:ticker 26s linear infinite}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}
+/* ---- Layout: header-overlap fix ---- */
+main{max-width:1120px;margin:auto;padding:22px 16px 90px}
+section{scroll-margin-top:calc(var(--header-h) + 16px)}
+#shop{scroll-margin-top:calc(var(--header-h) + 12px)}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;
+  padding:18px;margin:16px 0;box-shadow:var(--shadow)}
+.card h2{margin:4px 0 12px;color:var(--tqdeep);font-size:24px}
+.card h3{color:var(--tqdeep)}
+.brand-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:16px 0}
+.brand-strip div{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:16px;
+  box-shadow:var(--shadow)}
+.brand-strip b{color:var(--tqdeep)}
+/* product cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
 .grid.list{grid-template-columns:1fr}
-.product{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff}
-.product h3{margin:6px 0}.price{font-size:20px;font-weight:900;color:var(--tqdark)}
-.badge{display:inline-block;background:var(--gold);border-radius:999px;padding:2px 8px;font-size:11px;font-weight:800;margin-right:6px}
-.badge.new{background:var(--tq2)}
-.flag{width:32px;height:22px;object-fit:cover;border:1px solid #ccc;border-radius:3px;vertical-align:middle}
-.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.toolbar select,.toolbar input{width:auto}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
-.tabs button{background:#fff;border:1px solid var(--line);color:var(--ink)}
-.tabs button.active{background:var(--tqdark);color:#fff}
+.grid.list .product{display:grid;grid-template-columns:190px 1fr;align-items:start}
+.grid.list .product-media{min-height:150px}
+.product{border:1.5px solid var(--line);border-radius:18px;overflow:hidden;background:#fff;
+  box-shadow:0 8px 20px rgba(6,95,86,.08);transition:transform .18s,box-shadow .18s;position:relative}
+.product:hover{transform:translateY(-4px);box-shadow:0 16px 32px rgba(6,95,86,.18)}
+.product-media{position:relative;height:150px;display:grid;place-items:center;font-size:58px;
+  background:linear-gradient(135deg,#a8f5ec,#19c8b8 60%,#0b7a6e);overflow:hidden}
+.product-media::after{content:"💰";position:absolute;right:12px;bottom:8px;font-size:30px;
+  animation:float 3s ease-in-out infinite}
+.product-media .cat-emoji{font-size:58px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.2))}
+.product-body{padding:14px}
+.product h3{margin:6px 0 4px;font-size:18px}
+.product .desc{color:var(--muted);font-size:14px;min-height:36px;margin:4px 0 8px}
+.price{font-size:22px;font-weight:900;color:var(--tqdark)}
+.price small{font-size:13px;color:var(--muted);font-weight:700}
+.stars{color:var(--gold);letter-spacing:1px;font-size:15px}
+.stockline{font-size:13px;color:var(--muted);margin:6px 0 10px}
+.product-actions{display:flex;gap:8px;flex-wrap:wrap}
+.product-actions button{flex:1}
+.fav{position:absolute;top:10px;right:10px;z-index:2;width:38px;height:38px;border-radius:50%;
+  background:#fff;color:#c0392b;font-size:18px;padding:0;display:grid;place-items:center;
+  box-shadow:0 6px 14px rgba(0,0,0,.18)}
+.fav.on{background:#ffe3e3}
+.badge{display:inline-block;background:var(--gold);color:#231a00;border-radius:999px;
+  padding:4px 9px;font-size:11px;font-weight:900;margin-right:6px;box-shadow:0 3px 8px rgba(242,183,5,.4)}
+.badge.new{background:var(--tq2);color:#04332d}
+.badge.top{background:linear-gradient(135deg,#ffd84d,#f2b705)}
+.badge-row{position:absolute;top:10px;left:10px;z-index:2}
+.empty-shop{text-align:center;padding:28px 12px;color:var(--muted)}
+.empty-shop .big{font-size:52px;display:block;margin-bottom:8px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;
+  background:#f2fffd;border:1.5px solid var(--line);border-radius:14px;padding:10px;
+  position:relative;z-index:1}
+.toolbar select,.toolbar input{width:auto;flex:1;min-width:130px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.tabs button{background:#fff;border:1.5px solid var(--line);color:var(--ink);box-shadow:none}
+.tabs button.active{background:linear-gradient(135deg,var(--tqdark),var(--tq));color:#fff}
 .hidden{display:none!important}
-.steps{display:flex;gap:10px}.step{flex:1;text-align:center;padding:12px;border-radius:12px;background:#eef7f6}.step.done{background:var(--tq2);font-weight:800}
-table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left;font-size:14px;vertical-align:top}
-.dot{position:fixed;right:14px;bottom:14px;width:14px;height:14px;border-radius:50%;background:var(--tqdark);opacity:.6;cursor:pointer;z-index:9}
-.chatbox{position:fixed;right:16px;bottom:40px;width:320px;max-width:92vw;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.15);z-index:10;overflow:hidden}
-.chatbox .msgs{height:260px;overflow:auto;padding:12px}.msg{margin:8px 0;padding:8px 10px;border-radius:10px;background:#eef7f6}.msg.me{background:#fff3c4}
+.steps{display:flex;gap:10px;flex-wrap:wrap}.step{flex:1;min-width:130px;text-align:center;
+  padding:14px;border-radius:14px;background:#eef7f6;border:1.5px solid var(--line);font-weight:700}
+.step.done{background:linear-gradient(135deg,#a8f5ec,#7feee2);border-color:var(--tq);font-weight:900}
+table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--line);
+  padding:9px;text-align:left;font-size:14px;vertical-align:top}
+.dot{position:fixed;right:14px;bottom:14px;width:16px;height:16px;border-radius:50%;
+  background:var(--tqdark);opacity:.65;cursor:pointer;z-index:9;border:2px solid #fff;
+  box-shadow:0 0 0 3px rgba(11,122,110,.25)}
+.chatbox{position:fixed;right:16px;bottom:44px;width:330px;max-width:92vw;background:#fff;
+  border:1.5px solid var(--line);border-radius:18px;box-shadow:0 16px 40px rgba(6,95,86,.25);
+  z-index:60;overflow:hidden}
+.chatbox .chat-head{padding:12px;background:linear-gradient(135deg,#0b7a6e,#19c8b8);
+  color:#fff;font-weight:900}
+.chatbox .msgs{height:260px;overflow:auto;padding:12px;background:#f2fffd}
+.msg{margin:8px 0;padding:9px 11px;border-radius:12px;background:#fff;border:1px solid var(--line)}
+.msg.me{background:#fff3c4;border-color:#ffe08a}
 .chatbox .row{display:flex;gap:6px;padding:10px}
-footer{max-width:1100px;margin:auto;padding:20px 16px;color:var(--muted)}
+footer{max-width:1120px;margin:auto;padding:22px 16px;color:var(--muted);
+  display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}
 .statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.stat{background:#eef7f6;border-radius:12px;padding:12px}.stat b{font-size:22px;display:block}
-@media(max-width:640px){.hero h1{font-size:30px}.coins{display:none}}
+.stat{background:linear-gradient(135deg,#eef7f6,#d8f6f2);border:1.5px solid var(--line);
+  border-radius:14px;padding:14px}.stat b{font-size:24px;display:block;color:var(--tqdeep)}
+details{border:1.5px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;background:#f2fffd}
+details summary{cursor:pointer;font-weight:800;color:var(--tqdeep)}
+.fab-chat{position:fixed;left:16px;bottom:44px;z-index:55}
+.fab-emp{position:fixed;left:16px;bottom:14px;z-index:55}
+@media(max-width:760px){
+  .hero-inner{grid-template-columns:1fr}.hero h1{font-size:36px}
+  .money-scene{min-height:220px}.bronko-phone{display:none}
+  .grid.list .product{grid-template-columns:1fr}
+  .nav select{max-width:120px}
+}
+@media(max-width:640px){.coins{display:none}.hero{padding:40px 16px 32px}}
