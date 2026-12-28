@@ -162,7 +162,7 @@ html body { background: var(--navy) !important; }
   #view-store .invite-banner p { font-size: 14px !important; line-height: 1.3; } #view-store .invite-banner p b { display: block; } #view-store .invite-banner p .bmoji { display: none; }
   #view-store .hero.bm-hero { grid-template-columns: 1fr !important; margin: 10px 12px 0 !important; width: auto !important; min-height: 0 !important; border-radius: 28px !important; overflow: hidden !important; }
   #view-store .bm-hero .hero-in { padding: 34px 20px 0 !important; }
-  #view-store .bm-hero h1, #view-store .bm-hero h1 * { font-size: clamp(36px, 11.8vw, 58px) !important; }
+  #view-store .bm-hero h1, #view-store .bm-hero h1 * { font-size: clamp(30px, 11.2vw, 56px) !important; }
   #view-store .bm-hero .cta { display: grid !important; grid-template-columns: 1fr 1fr; } #view-store .bm-hero .cta .btn { width: 100% !important; padding: 0 8px !important; font-size: 14.5px !important; } #view-store .bm-hero .cta .btn.primary { grid-column: 1 / -1; }
   #view-store .bm-hero .b18-proofs { gap: 6px 18px !important; margin-top: 18px !important; }
   #view-store .bm-hero .hero-logo { height: auto !important; }
@@ -188,3 +188,49 @@ body > :not([id^="view-"]) .bm-img-fallback { font: 900 120px/1 Archivo, "Arial 
    aucune ligne de rabais, livraison ou taxe, et que le paiement par solde n'est pas proposé. */
 #parityCartBox:not(:has(#parityPayBalance)) #parityEstimates:not(:has(.parity-line:nth-child(3))) { display: none !important; }
 #parityCartAccount { margin-top: 14px !important; }
+
+/* ---------- Toutes les fenêtres ---------- */
+/* Bouton fermer : une croix blanche nette au lieu de l'émoji rouge */
+body .panel > .x > svg, body .modal .x > svg { display: none !important; }
+body .panel > .x, body .modal .x { color: #fff !important; font-size: 0 !important; display: grid !important; place-items: center !important; }
+body .panel > .x::before, body .modal .x::before { content: "" !important; position: static !important; display: block !important; width: 18px !important; height: 18px !important; opacity: 1 !important; transform: none !important; background: linear-gradient(45deg, transparent 44%, #fff 44% 56%, transparent 56%), linear-gradient(-45deg, transparent 44%, #fff 44% 56%, transparent 56%) !important; }
+/* Le message « ajouté » ne cache plus le bouton Commander */
+body:has(.drawer.open) .toast, body:has(.modalwrap.open) .toast { top: calc(14px + env(safe-area-inset-top, 0px)) !important; bottom: auto !important; pointer-events: none; }
+/* Recherche */
+#cmdk .cmdk-item { display: grid !important; grid-template-columns: auto minmax(0, 1fr) auto !important; align-items: center; }
+#cmdk .cmdk-item .price { min-width: max-content !important; width: auto !important; max-width: none !important; overflow: visible !important; color: #fff !important; -webkit-text-fill-color: #fff !important; background: none !important; -webkit-mask: none !important; mask: none !important; padding-inline-end: 4px; }
+#cmdk .cmdk-item.sel { background: #1f50ff !important; }
+#cmdk #cmdkInput { min-width: 0 !important; flex: 1 1 auto !important; }
+/* Taux dans le menu des devises */
+#curMenu { min-width: 236px !important; }
+#curMenu button { white-space: nowrap !important; align-items: center !important; }
+#curMenu button > :last-child { min-width: max-content !important; overflow: visible !important; }
+/* Page des avis : un petit titre, puis les avis tout de suite */
+.b21-avis #view-store .bm-hero, .b21-avis #view-store .invite-banner { display: none !important; }
+.b21-avis #view-store main { padding-top: 34px !important; min-height: 60vh; }
+#view-staffgate .logo-tile, #view-pin .logo-tile { margin-inline: auto !important; }
+@media (max-width: 760px) {
+  /* La devise revient sur téléphone ; le support a déjà son bouton flottant */
+  header.main .pickerwrap:has(#curBtn) { display: block !important; }
+  header.main .head > button[onclick="openSupport()"] { display: none !important; }
+  #cmdk kbd { display: none !important; }
+  #cmdk .cmdk-head > span[aria-hidden]:not(.cmdk-logo) { display: none !important; }
+}
+header.main .pickerwrap:has(.menu:not([style*="none"])) { z-index: 95 !important; }
+#curMenu button > small, #curMenu button > :last-child { font-size: 12.5px !important; line-height: 1.2 !important; align-self: center !important; margin-block: 0 !important; vertical-align: middle !important; position: static !important; }
+#view-staffgate .bronko-logo, #view-pin .bronko-logo { display: block !important; margin-inline: auto !important; }
+#view-staffgate :has(> .bronko-logo), #view-pin :has(> .bronko-logo) { margin-inline: auto !important; }
+@media (max-width: 760px) {
+  header.main .head > a.pillbtn[href*="discord"] { display: none !important; }
+  header.main .head { gap: 4px !important; }
+  header.main .menu { top: var(--b21-menu, 92px) !important; }
+  header.main .cartbtn { flex: none !important; padding-inline: 12px !important; gap: 4px !important; }
+}
+@media (max-width: 360px) {
+  header.main .pickerwrap .pillbtn { padding-inline: 4px !important; }
+  header.main .cartbtn { padding-inline: 9px !important; }
+  #view-store .invite-banner .btn { padding-inline: 11px !important; font-size: 13px !important; }
+}
+#view-staffgate .gate-logo-wrap, #view-pin .gate-logo-wrap { display: flex !important; width: 100% !important; justify-content: center !important; }
+@media (max-width: 760px) { header.main .head .cartbtn { width: auto !important; min-width: 50px !important; max-width: none !important; overflow: visible !important; } header.main .head .cartbtn .lbl { display: none !important; } }
+@media (max-width: 360px) { header.main .head { gap: 0 !important; } #view-store .invite-banner p { font-size: 12px !important; } #view-store .bm-hero .btn { padding-inline: 8px !important; font-size: 14px !important; } }

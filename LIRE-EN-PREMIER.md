@@ -21,6 +21,8 @@ Ne modifier ni le serveur, ni la base de données, ni `.env`, ni les paiements.
 - `https://bronkomarket.com/bronko21.css`, `/bronko21.js` et `/bronko-hero-v1.webp` répondent 200. Sinon, regarder si le serveur a une liste de fichiers autorisés ou un cache.
 - L'accueil montre un grand panneau bleu avec un B en 3D, puis le catalogue tout de suite après.
 - Sur téléphone, rien ne dépasse sur le côté. Une fiche produit et le panier s'ouvrent. Ne pas passer de vraie commande.
+- Sur téléphone, le bouton de devise est dans l'en-tête et les menus langue et devise s'ouvrent juste en dessous.
+- `/avis` montre les avis tout de suite. La recherche affiche les prix en entier et des textes en français.
 
 Retour en arrière : `sudo bash install.sh --undo`.
 
