@@ -1,0 +1,185 @@
+/* BronkoMarket 21 — se charge EN DERNIER, après les autres styles. Aucune fonction du site n'est changée. */
+#view-store { --b: #1f50ff; --b2: #4d7dff; --navy: #030d2b; --panel: #0a1a45; --line21: rgba(140, 175, 255, 0.18); --soft: #b9c9f2; background: var(--navy); }
+html body { background: var(--navy) !important; }
+#view-store main.wrap { max-width: 1240px; padding-top: 0 !important; display: flex !important; flex-direction: column; gap: 0 !important; }
+#view-store main > section { width: auto !important; }
+#view-store main > #catalog { order: 0 !important; }
+#view-store main > section { margin: 0 !important; padding: clamp(36px, 5vw, 60px) 28px !important; min-height: 0 !important; content-visibility: visible !important; }
+/* Plus jamais de bloc vide : le contenu est toujours visible. */
+#view-store .reveal, #view-store .b20-reveal, #view-store .bm-in { opacity: 1 !important; transform: none !important; filter: none !important; visibility: visible !important; }
+#view-store .facet-tick, #view-store .facet-shine, #view-store .seckicker, #view-store .s19-eyebrow { display: none !important; }
+#view-store h2 { font: 900 clamp(30px, 4vw, 46px)/1.02 Archivo, "Arial Black", sans-serif !important; letter-spacing: -0.035em !important; text-transform: none !important; color: #fff !important; background: none !important; -webkit-text-fill-color: currentColor !important; text-shadow: none !important; margin: 0 0 12px !important; max-width: none !important; }
+#view-store h2 .pt { color: var(--b2) !important; -webkit-text-fill-color: currentColor !important; }
+#view-store .lead { font-size: 17px !important; line-height: 1.55 !important; color: var(--soft) !important; max-width: 62ch !important; }
+#view-store .mono { font-family: Archivo, sans-serif !important; letter-spacing: 0 !important; color: var(--soft) !important; font-size: 14px !important; }
+
+/* Boutons : un seul bleu franc, plus de dégradé violet. */
+#view-store .btn { min-height: 48px; padding: 0 20px !important; border-radius: 14px !important; border: 1px solid var(--line21) !important; background: #10245c !important; color: #fff !important; font-weight: 700 !important; box-shadow: none !important; text-decoration: none !important; align-items: center; justify-content: center; transition: background-color 0.18s, transform 0.18s; }
+#view-store .btn:hover { background: #18327b !important; }
+#view-store .btn.primary { background: var(--b) !important; border-color: transparent !important; }
+#view-store .btn.primary:hover { background: #3b68ff !important; }
+#view-store .btn:active { transform: scale(0.98); }
+#view-store :focus-visible { outline: 3px solid #fff !important; outline-offset: 2px; }
+
+/* Annonce : une ligne. */
+#view-store .invite-banner { background: #0b1f57 !important; border: 0 !important; min-height: 0 !important; }
+#view-store .invite-banner-in { min-height: 52px !important; padding: 6px 28px !important; max-width: 1240px; gap: 16px !important; display: flex !important; align-items: center; }
+#view-store .invite-banner-logo, #view-store .invite-banner p span, #view-store .invite-banner-actions .btn:not(.primary) { display: none !important; }
+#view-store .invite-banner p { margin: 0 !important; flex: 1; font-size: 15px !important; }
+#view-store .invite-banner p b { display: inline-flex; align-items: center; gap: 8px; }
+#view-store .invite-banner .btn { min-height: 38px; padding: 0 14px !important; font-size: 14px !important; border-radius: 11px !important; }
+#view-store .invite-banner-x { position: static !important; width: 40px !important; height: 40px !important; min-width: 40px; background: none !important; border: 0 !important; box-shadow: none !important; }
+
+/* En-tête */
+#view-store header.main { background: rgba(3, 13, 43, 0.88) !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; max-width: 1240px; backdrop-filter: blur(14px); }
+#view-store header.main .head { border: 0 !important; background: none !important; box-shadow: none !important; }
+#view-store header.main .pillbtn { background: transparent !important; border-color: transparent !important; box-shadow: none !important; }
+#view-store header.main .pillbtn:hover { background: #10245c !important; }
+#view-store header.main .cartbtn { background: #fff !important; color: #0b2a9e !important; }
+#view-store header.main .cartbtn:hover { background: #dfe8ff !important; }
+#view-store header.main .cartbtn * { color: inherit !important; -webkit-text-fill-color: currentColor !important; }
+
+/* Accueil : bleu électrique, titre énorme, B en 3D qui dépasse du cadre. */
+#view-store .hero.bm-hero { position: relative; margin-top: 34px !important; min-height: 540px !important; border: 0 !important; border-radius: 36px !important; background: radial-gradient(90% 120% at 82% 40%, #4f82ff 0, #2456ff 42%, #143be0 100%) !important; box-shadow: none !important; overflow: visible !important; display: grid !important; grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr) !important; align-items: center; padding: 0 !important; }
+#view-store .bm-hero::before, #view-store .bm-hero::after, #view-store .bm-hero .glow { display: none !important; }
+#view-store .bm-hero .hero-in { position: relative; z-index: 2; padding: 48px 0 48px 56px !important; margin: 0 !important; max-width: none !important; text-align: left !important; }
+#view-store .bm-hero h1 { margin: 0 0 18px !important; }
+#view-store .bm-hero h1, #view-store .bm-hero h1 * { font: 900 clamp(46px, 6.5vw, 90px)/0.9 Archivo, "Arial Black", sans-serif !important; letter-spacing: -0.055em !important; color: #fff !important; background: none !important; -webkit-text-fill-color: #fff !important; text-shadow: none !important; filter: none !important; }
+#view-store .bm-hero .sub { font: 500 clamp(18px, 1.7vw, 22px)/1.45 Archivo, sans-serif !important; color: #fff !important; max-width: 25em !important; margin: 0 0 28px !important; }
+#view-store .bm-hero .cta { display: flex !important; flex-wrap: wrap; gap: 10px !important; justify-content: flex-start !important; margin: 0 !important; }
+#view-store .bm-hero .cta .btn { min-height: 56px; background: rgba(4, 18, 82, 0.42) !important; border-color: transparent !important; }
+#view-store .bm-hero .cta .btn:hover { background: rgba(4, 18, 82, 0.62) !important; }
+#view-store .bm-hero .cta .btn.primary { background: #fff !important; color: #1238cf !important; font-size: 17px !important; padding: 0 26px !important; }
+#view-store .bm-hero .cta .btn.primary * { color: inherit !important; }
+#view-store .bm-hero .cta .btn.primary:hover { background: #e3ebff !important; }
+#view-store .bm-hero .b18-proofs { display: flex !important; flex-wrap: wrap; justify-content: flex-start !important; gap: 8px 22px !important; margin: 26px 0 0 !important; }
+#view-store .bm-hero .b18-proofs > * { padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; color: #fff !important; font-size: 14.5px !important; font-weight: 600; }
+#view-store .bm-hero .hero-logo { position: relative !important; inset: auto !important; display: block !important; justify-self: stretch !important; width: 100% !important; min-width: 0 !important; height: 100% !important; opacity: 1 !important; max-width: none !important; margin: 0 !important; transform: none !important; animation: none !important; }
+#view-store .bm-hero .hero-logo-card, #view-store .bm-hero .hero-logo-shadow { display: none !important; }
+#view-store .bm-hero .b21-art { position: absolute; right: -34px; top: 50%; width: min(112%, 590px); height: auto; max-width: none; transform: translateY(-50%); }
+@media (prefers-reduced-motion: no-preference) { #view-store .b21-art { animation: b21-float 7s ease-in-out infinite; } }
+@keyframes b21-float { 50% { transform: translateY(calc(-50% - 12px)); } }
+
+/* Catalogue */
+#view-store .toolbar { background: none !important; border: 0 !important; padding: 0 !important; margin: 18px 0 0 !important; box-shadow: none !important; }
+#view-store #catalog input[type="search"], #view-store #catalog .toolbar input:not([type="range"]), #view-store #catalog select { min-height: 48px; border-radius: 14px !important; border: 1px solid var(--line21) !important; background: var(--panel) !important; color: #fff !important; font-size: 16px !important; }
+#view-store .b21-few #catRow, #view-store .b21-few #priceRow { display: none !important; }
+#view-store .products { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(268px, 1fr)) !important; gap: 20px !important; margin-top: 18px; align-items: start !important; grid-auto-rows: auto !important; }
+#view-store .b21-few .products { grid-template-columns: repeat(auto-fit, minmax(268px, 372px)) !important; }
+#view-store .prod.mini { display: block !important; aspect-ratio: auto !important; height: auto !important; min-height: 0 !important; max-height: none !important; padding: 0 0 18px !important; border: 1px solid var(--line21) !important; border-radius: 24px !important; background: var(--panel) !important; box-shadow: none !important; overflow: hidden; transition: transform 0.2s, border-color 0.2s; }
+#view-store .prod.mini:hover { transform: translateY(-4px) !important; border-color: var(--b2) !important; }
+#view-store .prod.mini::before, #view-store .prod.mini::after { display: none !important; }
+#view-store .prod.mini .tile { position: relative; width: 100% !important; height: auto !important; aspect-ratio: 16 / 10 !important; max-height: none !important; flex: none !important; border: 0 !important; border-radius: 0 !important; margin: 0 !important; background: linear-gradient(150deg, #3b6cff, #1238cf) !important; overflow: hidden; }
+#view-store .prod.mini .tile .bm-img-fallback { font: 900 104px/1 Archivo, sans-serif !important; color: #fff !important; background: none !important; animation: none !important; text-shadow: none !important; }
+#view-store .prod.mini .mini-name { margin: 18px 20px 14px !important; padding: 0 !important; font: 700 19px/1.3 Archivo, sans-serif !important; min-height: 0 !important; height: auto !important; display: block !important; overflow: visible !important; }
+#view-store .prod.mini .mini-meta { position: static !important; margin: 0 20px !important; padding: 0 !important; display: flex !important; justify-content: space-between; align-items: center; }
+#view-store .prod.mini .price { font: 900 26px/1 Archivo, sans-serif !important; letter-spacing: -0.03em; color: #fff !important; }
+#view-store .prod.mini .mini-stock { font-size: 13px !important; padding: 6px 10px !important; }
+#view-store .prod.mini .mini-add, #view-store .prod.mini .favbtn { width: 44px !important; height: 44px !important; min-width: 44px; top: 12px !important; border-radius: 14px !important; background: rgba(3, 13, 43, 0.72) !important; border: 0 !important; box-shadow: none !important; opacity: 1 !important; }
+
+/* Quatre repères : une bande simple */
+#view-store #trust { display: grid !important; grid-template-columns: repeat(4, 1fr) !important; gap: 0 !important; margin: 0 !important; border-block: 1px solid var(--line21); }
+#view-store #trust .card { display: block !important; padding: 26px 24px !important; background: none !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
+#view-store #trust .card + .card { border-left: 1px solid var(--line21) !important; }
+#view-store #trust .ic { display: none !important; }
+#view-store #trust h3 { margin: 0 0 6px !important; font-size: 17px !important; }
+#view-store #trust p { margin: 0 !important; font-size: 15px !important; color: var(--soft) !important; line-height: 1.5; }
+
+/* Comment ça marche : panneau blanc */
+#view-store #how19 { background: #f2f6ff !important; border-radius: 36px !important; margin: 12px 0 !important; padding: clamp(32px, 5vw, 56px) !important; }
+#view-store #how19 h2 { color: #071a52 !important; } #view-store #how19 .lead { color: #3a4c7e !important; }
+#view-store #how19 .s19-steps { display: grid !important; grid-template-columns: repeat(4, 1fr) !important; gap: 32px !important; margin: 32px 0 0 !important; padding: 0 !important; }
+#view-store #how19 .s19-steps > li { padding: 20px 0 0 !important; border: 0 !important; border-top: 4px solid #1f50ff !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; min-height: 0 !important; }
+#view-store #how19 .s19-steps > li::before, #view-store #how19 .s19-steps > li::after, #view-store #how19 .s19-steps > li > svg { display: none !important; }
+#view-store #how19 li h3, #view-store #how19 li b, #view-store #how19 li strong { color: #071a52 !important; font-size: 19px !important; }
+#view-store #how19 li p { color: #3a4c7e !important; font-size: 15.5px !important; line-height: 1.55 !important; }
+
+/* Paiement */
+#view-store #paycards { display: grid !important; grid-template-columns: repeat(3, 1fr) !important; gap: 16px !important; }
+#view-store #paycards .card { position: relative; padding: 24px !important; min-height: 0 !important; border: 1px solid var(--line21) !important; border-radius: 24px !important; background: var(--panel) !important; box-shadow: none !important; }
+#view-store #paycards .card:has(.st-paid) { order: -1; background: var(--b) !important; border-color: transparent !important; }
+#view-store #paycards .card:has(.st-paid) p, #view-store #paycards .card:has(.st-paid) h3 { color: #fff !important; }
+#view-store #paycards .card h3 .bmoji { display: none; }
+#view-store #paycards .card p { color: var(--soft); font-size: 15.5px !important; line-height: 1.5; }
+#view-store #paycards .st-paid { background: #fff !important; color: #1238cf !important; border-color: transparent !important; }
+#view-store .bm-fold { width: 100% !important; max-width: none !important; }
+#view-store .bm-foldbtn { width: 100% !important; max-width: none !important; min-height: 54px; border-radius: 16px !important; border: 1px solid var(--line21) !important; background: var(--panel) !important; box-shadow: none !important; font-size: 16px !important; }
+
+/* Discord */
+#view-store #discord .v40vault { padding: clamp(26px, 4vw, 48px) !important; border: 0 !important; border-radius: 36px !important; background: var(--panel) !important; box-shadow: none !important; }
+#view-store #discord .v40vault::before, #view-store #discord .v40vault::after { display: none !important; }
+#view-store #discord .v40grid { display: grid !important; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr) !important; gap: 48px !important; align-items: center; }
+#view-store #discord .v40honest, #view-store #discord .v40note, #view-store #discord figcaption { display: none !important; }
+#view-store #discord .v40steps { display: grid !important; grid-template-columns: 1fr !important; gap: 0 !important; margin: 26px 0 0 !important; }
+#view-store #discord .v40steps > div { padding: 14px 0 !important; border: 0 !important; border-top: 1px solid var(--line21) !important; border-radius: 0 !important; background: none !important; }
+#view-store #discord .v40steps > div > span { color: var(--soft) !important; font-size: 15.5px !important; }
+#view-store #discord .v40banners, #view-store #discord figure { width: 100% !important; max-width: none !important; margin: 0 !important; }
+#view-store #discord figure img { display: block; transition: none !important; width: 100% !important; height: auto !important; aspect-ratio: 1200 / 630; opacity: 1 !important; border: 0 !important; border-radius: 22px !important; object-fit: cover; }
+
+/* Événement */
+#view-store .invite-panel { padding: clamp(26px, 4vw, 48px) !important; border: 1px solid var(--line21) !important; border-radius: 36px !important; background: none !important; box-shadow: none !important; }
+#view-store .invite-panel::before, #view-store .invite-panel::after, #view-store .invite-logo, #view-store .invite-banner-img, #view-store .invite-announce, #view-store .invite-head .v40kicker { display: none !important; }
+#view-store .invite-head { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(300px, 380px) !important; gap: 48px !important; align-items: center !important; margin-bottom: 26px !important; }
+#view-store .invite-head-main, #view-store .invite-head-side { max-width: none !important; width: auto !important; min-width: 0; }
+#view-store .invite-actions { display: flex !important; align-items: center; gap: 14px !important; flex-wrap: wrap; justify-content: flex-start !important; }
+#view-store .invite-actions .btn { width: auto !important; min-width: 0 !important; }
+#view-store .invite-badge { position: static !important; margin: 0 !important; background: #0f3d34 !important; color: #8ff0cb !important; box-shadow: none !important; }
+#view-store .invite-count { width: 100% !important; padding: 22px !important; border: 0 !important; border-radius: 24px !important; background: var(--b) !important; box-shadow: none !important; }
+#view-store .invite-count > span { font: 700 15px Archivo, sans-serif !important; letter-spacing: 0 !important; text-transform: none !important; color: #fff !important; }
+#view-store .invite-count-grid > div { background: rgba(4, 18, 82, 0.42) !important; border: 0 !important; border-radius: 14px !important; }
+#view-store .invite-count-grid small { color: #fff !important; }
+#view-store .invite-count-grid b { font: 900 30px Archivo, sans-serif !important; font-variant-numeric: tabular-nums; }
+#view-store .invite-panel > .bm-fold { margin: 10px 0 0 !important; }
+
+/* Règles, questions, aide, pied de page */
+#view-store #bmPolicies { display: grid !important; grid-template-columns: repeat(3, 1fr) !important; gap: 16px !important; align-items: start; }
+#view-store #bmPolicies article { padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; min-height: 0 !important; }
+#view-store #faqs { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 12px !important; max-width: none !important; width: 100% !important; align-items: start; }
+#view-store .faq { margin: 0 !important; border: 1px solid var(--line21) !important; border-radius: 18px !important; background: var(--panel) !important; box-shadow: none !important; }
+#view-store .faq > button { min-height: 58px; font-size: 16px !important; background: none !important; }
+#view-store .faq .a { font-size: 15.5px !important; line-height: 1.55 !important; color: var(--soft) !important; }
+#view-store .brandstrip { padding: clamp(26px, 4vw, 44px) !important; border: 0 !important; border-radius: 36px !important; background: var(--b) !important; box-shadow: none !important; }
+#view-store .brandstrip::before, #view-store .brandstrip::after { display: none !important; }
+#view-store .brandstrip p { color: #fff !important; }
+#view-store .brandstrip .btn { background: #fff !important; color: #1238cf !important; } #view-store .brandstrip .btn * { color: inherit !important; }
+#view-store footer { margin: 0 !important; padding: 44px 0 90px !important; background: none !important; border: 0 !important; box-shadow: none !important; }
+#view-store footer .b19-lock { justify-content: flex-start !important; margin-left: 0 !important; }
+#view-store footer a, #view-store footer .b19-link { min-height: 40px; display: inline-flex; align-items: center; }
+#view-store .supportfab { background: #fff !important; color: #1238cf !important; border: 0 !important; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35) !important; }
+
+@media (max-width: 1000px) {
+  #view-store #trust { grid-template-columns: 1fr 1fr !important; }
+  #view-store #trust .card:nth-child(3) { border-left: 0 !important; } #view-store #trust .card:nth-child(n + 3) { border-top: 1px solid var(--line21) !important; }
+  #view-store #how19 .s19-steps { grid-template-columns: 1fr 1fr !important; }
+  #view-store #discord .v40grid, #view-store .invite-head { grid-template-columns: 1fr !important; gap: 28px !important; }
+}
+@media (max-width: 760px) {
+  #view-store main.wrap { padding-inline: 0 !important; }
+  #view-store main > section { padding: 34px 16px !important; }
+  #view-store .invite-banner-in { padding: 4px 6px 4px 16px !important; }
+  #view-store .invite-banner-in { display: grid !important; grid-template-columns: minmax(0, 1fr) auto auto !important; gap: 8px !important; } #view-store .invite-banner-in > * { grid-column: auto !important; grid-row: auto !important; } #view-store .invite-banner-actions { width: auto !important; margin: 0 !important; } #view-store .invite-banner .btn { width: auto !important; min-width: 0 !important; white-space: nowrap; }
+  #view-store #catalog select { flex: 1 1 100% !important; width: 100% !important; }
+  #view-store .invite-banner p { font-size: 14px !important; line-height: 1.3; } #view-store .invite-banner p b { display: block; } #view-store .invite-banner p .bmoji { display: none; }
+  #view-store .hero.bm-hero { grid-template-columns: 1fr !important; margin: 10px 12px 0 !important; width: auto !important; min-height: 0 !important; border-radius: 28px !important; overflow: hidden !important; }
+  #view-store .bm-hero .hero-in { padding: 34px 20px 0 !important; }
+  #view-store .bm-hero h1, #view-store .bm-hero h1 * { font-size: clamp(36px, 11.8vw, 58px) !important; }
+  #view-store .bm-hero .cta { display: grid !important; grid-template-columns: 1fr 1fr; } #view-store .bm-hero .cta .btn { width: 100% !important; padding: 0 8px !important; font-size: 14.5px !important; } #view-store .bm-hero .cta .btn.primary { grid-column: 1 / -1; }
+  #view-store .bm-hero .b18-proofs { gap: 6px 18px !important; margin-top: 18px !important; }
+  #view-store .bm-hero .hero-logo { height: auto !important; }
+  #view-store .bm-hero .b21-art { position: static; display: block; width: 100%; max-width: 380px; margin: 6px auto 18px; transform: none; animation: none; }
+  #view-store .products, #view-store .b21-few .products { grid-template-columns: 1fr 1fr !important; gap: 12px !important; }
+  #view-store .b21-few .products:has(> :only-child) { grid-template-columns: 1fr !important; }
+  #view-store .products:not(:has(> :only-child)) .prod.mini .mini-name { margin: 14px 14px 10px !important; font-size: 16px !important; }
+  #view-store .products:not(:has(> :only-child)) .prod.mini .mini-meta { margin: 0 14px !important; } #view-store .products:not(:has(> :only-child)) .prod.mini .price { font-size: 20px !important; }
+  #view-store #how19 { border-radius: 28px !important; margin: 8px 12px !important; padding: 32px 20px !important; }
+  #view-store #how19 .s19-steps { grid-template-columns: 1fr !important; gap: 22px !important; }
+  #view-store #paycards, #view-store #bmPolicies, #view-store #faqs { grid-template-columns: 1fr !important; }
+  #view-store #trust .card { padding: 18px 14px !important; } #view-store #trust p { font-size: 14px !important; }
+  #view-store #discord .v40vault, #view-store .invite-panel, #view-store .brandstrip { padding: 26px 20px !important; border-radius: 28px !important; }
+}
+
+/* Fiche produit et panier (hors tableaux de bord) */
+body > :not([id^="view-"]) .btn.primary { background: #1f50ff !important; border-color: transparent !important; box-shadow: none !important; }
+body > :not([id^="view-"]) .btn.primary:hover { background: #3b68ff !important; }
+body > :not([id^="view-"]) .bm-img-fallback { font: 900 120px/1 Archivo, "Arial Black", sans-serif !important; color: #fff !important; }
+@media (max-width: 760px) { #view-store .invite-banner p { overflow-wrap: normal !important; word-break: normal !important; font-size: 13.5px !important; } #view-store .invite-banner p b { font-size: inherit !important; } }
