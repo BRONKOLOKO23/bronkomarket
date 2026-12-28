@@ -183,3 +183,8 @@ body > :not([id^="view-"]) .btn.primary { background: #1f50ff !important; border
 body > :not([id^="view-"]) .btn.primary:hover { background: #3b68ff !important; }
 body > :not([id^="view-"]) .bm-img-fallback { font: 900 120px/1 Archivo, "Arial Black", sans-serif !important; color: #fff !important; }
 @media (max-width: 760px) { #view-store .invite-banner p { overflow-wrap: normal !important; word-break: normal !important; font-size: 13.5px !important; } #view-store .invite-banner p b { font-size: inherit !important; } }
+
+/* Panier : un seul total. L'estimation (sans les frais de service) est cachée quand elle n'ajoute
+   aucune ligne de rabais, livraison ou taxe, et que le paiement par solde n'est pas proposé. */
+#parityCartBox:not(:has(#parityPayBalance)) #parityEstimates:not(:has(.parity-line:nth-child(3))) { display: none !important; }
+#parityCartAccount { margin-top: 14px !important; }
